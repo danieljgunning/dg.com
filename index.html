@@ -26,6 +26,7 @@
     *, *::before, *::after { box-sizing: border-box; }
 
     html { background: #0c0e0c; }
+    body { overflow-x: clip; }
 
     body {
       margin: 0;
@@ -51,20 +52,74 @@
       --ink: #fff;
       --soft: rgba(255,255,255,0.6);
       --shadow: rgba(0,0,0,0.5);
+      --prev: var(--bg);
+      --glow: transparent;
+      --glow2: transparent;
+      --blend: clamp(5rem, 11vw, 9rem);
+      position: relative;
+      isolation: isolate;
+      overflow-x: clip;
       background: var(--bg);
       color: var(--ink);
       min-height: 88vh;
       display: flex;
       align-items: center;
-      padding: clamp(4rem, 10vw, 8rem) var(--pad);
+      padding: clamp(5rem, 11vw, 9rem) var(--pad);
     }
 
-    .blvi    { --bg: #0c0e0c; --ink: #f0ece4; --soft: rgba(240,236,228,0.55); --shadow: rgba(0,0,0,0.9); }
-    .ube     { --bg: #e9dffa; --ink: #4e3590; --soft: rgba(78,53,144,0.6);  --shadow: rgba(78,53,144,0.35); }
-    .frog    { --bg: #17301f; --ink: #f4f1e1; --soft: #a6d84b;              --shadow: rgba(0,0,0,0.55); }
-    .fresco  { --bg: #e9582a; --ink: #fbf5ec; --soft: rgba(251,245,236,0.75); --shadow: rgba(110,30,5,0.45); }
+    .blvi    { --bg: #0c0e0c; --ink: #f0ece4; --soft: rgba(240,236,228,0.55); --shadow: rgba(0,0,0,0.9);
+               --glow: rgba(240,236,228,0.07); --glow2: rgba(150,170,160,0.06); }
+    .ube     { --bg: #e9dffa; --ink: #4e3590; --soft: rgba(78,53,144,0.6);  --shadow: rgba(78,53,144,0.35);
+               --prev: #0c0e0c; --glow: rgba(255,255,255,0.55); --glow2: rgba(190,160,240,0.4); }
+    .frog    { --bg: #17301f; --ink: #f4f1e1; --soft: #a6d84b;              --shadow: rgba(0,0,0,0.55);
+               --prev: #e9dffa; --glow: rgba(166,216,75,0.13); --glow2: rgba(60,110,70,0.45); }
+    .fresco  { --bg: #e9582a; --ink: #fbf5ec; --soft: rgba(251,245,236,0.75); --shadow: rgba(110,30,5,0.45);
+               --prev: #17301f; --glow: rgba(255,196,140,0.4); --glow2: rgba(200,60,20,0.45); }
+
+    /* the blend into the previous section: an eased fade that straddles the
+       boundary (half over the section above, half over this one), so the
+       colours flow into each other with no visible seam */
+    .project::after, footer::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      top: calc(-1 * var(--blend));
+      height: calc(2 * var(--blend));
+      z-index: -2;
+      background: linear-gradient(to bottom,
+        var(--prev) 0%,
+        color-mix(in oklab, var(--prev) 84.4%, var(--bg)) 25%,
+        color-mix(in oklab, var(--prev) 50%, var(--bg)) 50%,
+        color-mix(in oklab, var(--prev) 15.6%, var(--bg)) 75%,
+        var(--bg) 100%);
+      pointer-events: none;
+    }
+    .project:first-of-type::after { display: none; }
+
+    /* slow drifting light behind each section, faded out at the edges so blends stay clean */
+    .project::before {
+      content: "";
+      position: absolute;
+      inset: 0 -10%;
+      z-index: -1;
+      background:
+        radial-gradient(38% 45% at 28% 40%, var(--glow), transparent 70%),
+        radial-gradient(34% 40% at 74% 62%, var(--glow2), transparent 70%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 68%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 68%, transparent 100%);
+      animation: drift 26s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .project:nth-of-type(even)::before { animation-duration: 31s; animation-direction: alternate-reverse; }
+
+    @keyframes drift {
+      0%   { transform: translate3d(-4%, -1%, 0) scale(1); }
+      50%  { transform: translate3d(3%, 1.5%, 0) scale(1.05); }
+      100% { transform: translate3d(6%, -1.5%, 0) scale(1.02); }
+    }
 
     .project a {
+      position: relative;
       width: 100%;
       max-width: var(--max);
       margin: 0 auto;
@@ -145,9 +200,14 @@
 
     /* ── footer ── */
     footer {
-      background: #0c0e0c;
+      --bg: #0c0e0c;
+      --prev: #e9582a;
+      --blend: clamp(5rem, 11vw, 9rem);
+      position: relative;
+      isolation: isolate;
+      background: var(--bg);
       color: #f0ece4;
-      padding: clamp(3rem, 7vw, 5rem) var(--pad);
+      padding: clamp(5rem, 10vw, 8rem) var(--pad) clamp(2.5rem, 5vw, 3.5rem);
     }
     .foot {
       max-width: var(--max);
@@ -162,6 +222,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .thumb, .thumb img { transition: none; }
+      .project::before { animation: none; }
       .project a:hover .thumb, .project a:hover .thumb img { transform: none; }
     }
   </style>
