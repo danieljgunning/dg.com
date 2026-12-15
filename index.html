@@ -5,20 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daniel Gunning — Websites</title>
   <meta name="description" content="Websites designed and built by Daniel Gunning.">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta property="og:title" content="Daniel Gunning — Websites">
+  <meta property="og:description" content="Websites designed and built by Daniel Gunning.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danielgunning.com/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f0f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23ecebe8' text-anchor='middle'%3EDG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #111111;
+      --bg: #0f0f0f;
       --text: #ecebe8;
-      --muted: #8d8a85;
-      --line: #2a2a2a;
-      --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      --max: 1320px;
-      --gap: clamp(1.25rem, 4vw, 3rem);
-      --radius: 12px;
+      --muted: #8a8782;
+      --faint: #77746f;
+      --line: #262626;
+      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --max: 1360px;
+      --gap: clamp(1.25rem, 4vw, 3.5rem);
+      --radius: 14px;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+
+    html { background: var(--bg); }
 
     body {
       margin: 0;
@@ -30,6 +43,7 @@
       font-family: var(--font-sans);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     main { flex: 1; }
@@ -44,18 +58,31 @@
       white-space: nowrap;
     }
 
+    /* ── projects ── */
     .projects {
       list-style: none;
       margin: 0 auto;
-      padding: clamp(2rem, 8vw, 6rem) var(--gap) 0;
+      padding: clamp(3rem, 10vw, 8rem) var(--gap) 0;
       max-width: var(--max);
       display: grid;
-      gap: clamp(3rem, 7vw, 5rem) var(--gap);
+      gap: clamp(3.5rem, 8vw, 6rem) clamp(1.5rem, 3.5vw, 3rem);
     }
 
     @media (min-width: 880px) {
       .projects { grid-template-columns: repeat(2, 1fr); }
     }
+
+    .projects li {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise 0.9s var(--ease) forwards;
+    }
+    .projects li:nth-child(2) { animation-delay: 0.08s; }
+    .projects li:nth-child(3) { animation-delay: 0.16s; }
+    .projects li:nth-child(4) { animation-delay: 0.24s; }
+    .projects li:nth-child(n+5) { animation-delay: 0.32s; }
+
+    @keyframes rise { to { opacity: 1; transform: none; } }
 
     .projects a {
       display: block;
@@ -64,56 +91,119 @@
       border-radius: var(--radius);
     }
 
-    .projects a:focus-visible { outline: 2px solid var(--text); outline-offset: 6px; }
+    .projects a:focus-visible { outline: 2px solid var(--text); outline-offset: 8px; }
 
-    .projects img {
+    .thumb {
+      position: relative;
+      overflow: hidden;
       border-radius: var(--radius);
-      border: 1px solid var(--line);
-      box-shadow: 0 12px 32px -12px rgba(0,0,0,0.6);
-      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+      background: #1a1a1a;
+      box-shadow: 0 20px 50px -24px rgba(0,0,0,0.8);
+      transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
     }
 
-    .projects a:hover img,
-    .projects a:focus-visible img {
-      transform: translateY(-4px);
-      box-shadow: 0 24px 48px -16px rgba(0,0,0,0.75);
+    /* hairline inside the frame, so dark thumbnails keep an edge */
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07);
+      pointer-events: none;
     }
+
+    .thumb img {
+      width: 100%;
+      transition: transform 0.9s var(--ease);
+    }
+
+    .projects a:hover .thumb,
+    .projects a:focus-visible .thumb {
+      transform: translateY(-6px);
+      box-shadow: 0 34px 70px -28px rgba(0,0,0,0.9);
+    }
+
+    .projects a:hover .thumb img,
+    .projects a:focus-visible .thumb img { transform: scale(1.035); }
 
     .caption {
       display: flex;
       align-items: baseline;
+      justify-content: space-between;
       gap: 1rem;
-      margin-top: 1.25rem;
-    }
-
-    .num {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
+      margin-top: 1.4rem;
+      padding: 0 0.15rem;
     }
 
     h2 {
       margin: 0;
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      line-height: 1.1;
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
     }
 
+    .arrow {
+      display: inline-block;
+      margin-left: 0.35em;
+      font-family: var(--font-sans);
+      font-size: 0.5em;
+      color: var(--muted);
+      vertical-align: 0.45em;
+      opacity: 0;
+      transform: translate(-4px, 4px);
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+
+    .projects a:hover .arrow,
+    .projects a:focus-visible .arrow { opacity: 1; transform: none; }
+
+    .num {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.35s var(--ease);
+    }
+
+    .projects a:hover .num { color: var(--muted); }
+
+    /* ── footer ── */
     footer {
       width: 100%;
       max-width: var(--max);
-      margin: clamp(4rem, 10vw, 7rem) auto 0;
-      padding: 0 var(--gap) 3rem;
-      font-size: 0.85rem;
-      color: var(--muted);
+      margin: clamp(5rem, 12vw, 9rem) auto 0;
+      padding: 0 var(--gap) clamp(2rem, 5vw, 3.5rem);
     }
 
-    footer p { margin: 0; border-top: 1px solid var(--line); padding-top: 2rem; }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
+    }
+
+    .foot-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+      line-height: 1;
+    }
+
+    .foot-year {
+      margin: 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--faint);
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .projects img { transition: none; }
-      .projects a:hover img { transform: none; }
+      .projects li { animation: none; opacity: 1; transform: none; }
+      .thumb, .thumb img, .arrow { transition: none; }
+      .projects a:hover .thumb, .projects a:hover .thumb img { transform: none; }
     }
   </style>
 </head>
@@ -123,33 +213,36 @@
     <ol class="projects">
       <li>
         <a href="https://blvi.net" target="_blank" rel="noopener">
-          <img src="images/blvi.jpg?v=2" alt="" width="1200" height="750">
-          <div class="caption"><span class="num">01</span><h2>blvi</h2></div>
+          <div class="thumb"><img src="images/blvi.jpg?v=2" alt="" width="1200" height="750"></div>
+          <div class="caption"><h2>blvi<span class="arrow" aria-hidden="true">↗</span></h2><span class="num">01</span></div>
         </a>
       </li>
       <li>
         <a href="https://danieljgunning.github.io/ubeplus/" target="_blank" rel="noopener">
-          <img src="images/ubeplus.jpg?v=2" alt="" width="1200" height="750">
-          <div class="caption"><span class="num">02</span><h2>ube+</h2></div>
+          <div class="thumb"><img src="images/ubeplus.jpg?v=2" alt="" width="1200" height="750"></div>
+          <div class="caption"><h2>ube+<span class="arrow" aria-hidden="true">↗</span></h2><span class="num">02</span></div>
         </a>
       </li>
       <li>
         <a href="https://danieljgunning.github.io/happyfrog/" target="_blank" rel="noopener">
-          <img src="images/happyfrog.jpg?v=2" alt="" width="1200" height="750">
-          <div class="caption"><span class="num">03</span><h2>The Happy Frog</h2></div>
+          <div class="thumb"><img src="images/happyfrog.jpg?v=2" alt="" width="1200" height="750"></div>
+          <div class="caption"><h2>The Happy Frog<span class="arrow" aria-hidden="true">↗</span></h2><span class="num">03</span></div>
         </a>
       </li>
       <li>
         <a href="https://danieljgunning.github.io/fresco/" target="_blank" rel="noopener">
-          <img src="images/fresco.jpg?v=2" alt="" width="1200" height="750">
-          <div class="caption"><span class="num">04</span><h2>Fresco Marketplace</h2></div>
+          <div class="thumb"><img src="images/fresco.jpg?v=2" alt="" width="1200" height="750"></div>
+          <div class="caption"><h2>Fresco Marketplace<span class="arrow" aria-hidden="true">↗</span></h2><span class="num">04</span></div>
         </a>
       </li>
     </ol>
   </main>
 
   <footer>
-    <p>© 2026 Daniel Gunning</p>
+    <div class="foot">
+      <p class="foot-name">Daniel Gunning</p>
+      <p class="foot-year">© 2026</p>
+    </div>
   </footer>
 </body>
 </html>
