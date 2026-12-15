@@ -26,7 +26,10 @@
 
     *, *::before, *::after { box-sizing: border-box; }
 
-    html { background: #0c0e0c; }
+    /* each site settles in the middle of the screen when you stop scrolling */
+    html { background: #0c0e0c; scroll-snap-type: y mandatory; }
+    .project { scroll-snap-align: center; }
+    footer { scroll-snap-align: end; }
 
     body {
       margin: 0;
