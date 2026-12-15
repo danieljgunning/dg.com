@@ -5,48 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daniel Gunning — Websites</title>
   <meta name="description" content="Websites designed and built by Daniel Gunning.">
-  <meta name="theme-color" content="#0f0f0f">
+  <meta name="theme-color" content="#0c0e0c">
   <meta property="og:title" content="Daniel Gunning — Websites">
   <meta property="og:description" content="Websites designed and built by Daniel Gunning.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://danielgunning.com/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f0f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23ecebe8' text-anchor='middle'%3EDG%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0e0c'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='26' fill='%23f0ece4' text-anchor='middle'%3EDG%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f0f0f;
-      --text: #ecebe8;
-      --muted: #8a8782;
-      --faint: #77746f;
-      --line: #262626;
-      --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-      --max: 1360px;
-      --gap: clamp(1.25rem, 4vw, 3.5rem);
-      --radius: 14px;
+      --font: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --max: 1280px;
+      --pad: clamp(1.25rem, 5vw, 4rem);
+      --radius: 18px;
       --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
 
-    html { background: var(--bg); }
+    html { background: #0c0e0c; }
 
     body {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
+      font-family: var(--font);
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-
-    main { flex: 1; }
 
     img { display: block; max-width: 100%; height: auto; }
 
@@ -58,184 +45,170 @@
       white-space: nowrap;
     }
 
-    /* ── projects ── */
-    .projects {
-      list-style: none;
-      margin: 0 auto;
-      padding: clamp(3rem, 10vw, 8rem) var(--gap) 0;
+    /* ── one full-width section per site, in that site's colours ── */
+    .project {
+      --bg: #111;
+      --ink: #fff;
+      --soft: rgba(255,255,255,0.6);
+      --shadow: rgba(0,0,0,0.5);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding: clamp(4rem, 10vw, 8rem) var(--pad);
+    }
+
+    .blvi    { --bg: #0c0e0c; --ink: #f0ece4; --soft: rgba(240,236,228,0.55); --shadow: rgba(0,0,0,0.9); }
+    .ube     { --bg: #e9dffa; --ink: #4e3590; --soft: rgba(78,53,144,0.6);  --shadow: rgba(78,53,144,0.35); }
+    .frog    { --bg: #17301f; --ink: #f4f1e1; --soft: #a6d84b;              --shadow: rgba(0,0,0,0.55); }
+    .fresco  { --bg: #e9582a; --ink: #fbf5ec; --soft: rgba(251,245,236,0.75); --shadow: rgba(110,30,5,0.45); }
+
+    .project a {
+      width: 100%;
       max-width: var(--max);
+      margin: 0 auto;
       display: grid;
-      gap: clamp(3.5rem, 8vw, 6rem) clamp(1.5rem, 3.5vw, 3rem);
-    }
-
-    @media (min-width: 880px) {
-      .projects { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .projects li {
-      opacity: 0;
-      transform: translateY(18px);
-      animation: rise 0.9s var(--ease) forwards;
-    }
-    .projects li:nth-child(2) { animation-delay: 0.08s; }
-    .projects li:nth-child(3) { animation-delay: 0.16s; }
-    .projects li:nth-child(4) { animation-delay: 0.24s; }
-    .projects li:nth-child(n+5) { animation-delay: 0.32s; }
-
-    @keyframes rise { to { opacity: 1; transform: none; } }
-
-    .projects a {
-      display: block;
+      gap: clamp(1.75rem, 4vw, 2.5rem);
       color: inherit;
       text-decoration: none;
       border-radius: var(--radius);
     }
 
-    .projects a:focus-visible { outline: 2px solid var(--text); outline-offset: 8px; }
+    .project a:focus-visible { outline: 2px solid var(--ink); outline-offset: 10px; }
+
+    @media (min-width: 900px) {
+      .project a {
+        grid-template-columns: 4fr 7fr;
+        align-items: center;
+        gap: clamp(3rem, 6vw, 6rem);
+      }
+      /* alternate sides so each section feels like its own page */
+      .project:nth-of-type(even) a { grid-template-columns: 7fr 4fr; }
+      .project:nth-of-type(even) .info { order: 2; }
+    }
+
+    @media (max-width: 899px) { .project { min-height: 0; } }
+
+    .info { display: grid; gap: 0.9rem; }
+
+    .num {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h2 {
+      margin: 0;
+      font-weight: 700;
+      font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+
 
     .thumb {
       position: relative;
       overflow: hidden;
       border-radius: var(--radius);
-      background: #1a1a1a;
-      box-shadow: 0 20px 50px -24px rgba(0,0,0,0.8);
-      transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
+      box-shadow: 0 40px 80px -40px var(--shadow), 0 18px 36px -24px var(--shadow);
+      transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
     }
-
-    /* hairline inside the frame, so dark thumbnails keep an edge */
     .thumb::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
       pointer-events: none;
     }
+    .thumb img { width: 100%; transition: transform 1s var(--ease); }
 
-    .thumb img {
-      width: 100%;
-      transition: transform 0.9s var(--ease);
+    .project a:hover .thumb,
+    .project a:focus-visible .thumb { transform: translateY(-8px); }
+    .project a:hover .thumb img,
+    .project a:focus-visible .thumb img { transform: scale(1.03); }
+
+    /* gentle reveal as each section scrolls in (browsers without support just show it) */
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .project a {
+          animation: reveal linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 55%;
+        }
+        @keyframes reveal { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+      }
     }
-
-    .projects a:hover .thumb,
-    .projects a:focus-visible .thumb {
-      transform: translateY(-6px);
-      box-shadow: 0 34px 70px -28px rgba(0,0,0,0.9);
-    }
-
-    .projects a:hover .thumb img,
-    .projects a:focus-visible .thumb img { transform: scale(1.035); }
-
-    .caption {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-top: 1.4rem;
-      padding: 0 0.15rem;
-    }
-
-    h2 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(1.75rem, 3vw, 2.4rem);
-      line-height: 1;
-      letter-spacing: -0.01em;
-    }
-
-    .arrow {
-      display: inline-block;
-      margin-left: 0.35em;
-      font-family: var(--font-sans);
-      font-size: 0.5em;
-      color: var(--muted);
-      vertical-align: 0.45em;
-      opacity: 0;
-      transform: translate(-4px, 4px);
-      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
-    }
-
-    .projects a:hover .arrow,
-    .projects a:focus-visible .arrow { opacity: 1; transform: none; }
-
-    .num {
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      color: var(--faint);
-      font-variant-numeric: tabular-nums;
-      transition: color 0.35s var(--ease);
-    }
-
-    .projects a:hover .num { color: var(--muted); }
 
     /* ── footer ── */
     footer {
-      width: 100%;
-      max-width: var(--max);
-      margin: clamp(5rem, 12vw, 9rem) auto 0;
-      padding: 0 var(--gap) clamp(2rem, 5vw, 3.5rem);
+      background: #0c0e0c;
+      color: #f0ece4;
+      padding: clamp(3rem, 7vw, 5rem) var(--pad);
     }
-
     .foot {
+      max-width: var(--max);
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 1rem;
-      border-top: 1px solid var(--line);
-      padding-top: 2rem;
     }
-
-    .foot-name {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
-      line-height: 1;
-    }
-
-    .foot-year {
-      margin: 0;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      color: var(--faint);
-    }
+    .foot-name { margin: 0; font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.6rem); letter-spacing: -0.02em; }
+    .foot-year { margin: 0; font-size: 0.85rem; color: rgba(240,236,228,0.55); }
 
     @media (prefers-reduced-motion: reduce) {
-      .projects li { animation: none; opacity: 1; transform: none; }
-      .thumb, .thumb img, .arrow { transition: none; }
-      .projects a:hover .thumb, .projects a:hover .thumb img { transform: none; }
+      .thumb, .thumb img { transition: none; }
+      .project a:hover .thumb, .project a:hover .thumb img { transform: none; }
     }
   </style>
 </head>
 <body>
   <main>
     <h1 class="visually-hidden">Websites by Daniel Gunning</h1>
-    <ol class="projects">
-      <li>
-        <a href="https://blvi.net" target="_blank" rel="noopener">
-          <div class="thumb"><img src="images/blvi.jpg?v=2" alt="" width="1200" height="750"></div>
-          <div class="caption"><h2>blvi<span class="arrow" aria-hidden="true">↗</span></h2><span class="num">01</span></div>
-        </a>
-      </li>
-      <li>
-        <a href="https://danieljgunning.github.io/ubeplus/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="images/ubeplus.jpg?v=2" alt="" width="1200" height="750"></div>
-          <div class="caption"><h2>ube+<span class="arrow" aria-hidden="true">↗</span></h2><span class="num">02</span></div>
-        </a>
-      </li>
-      <li>
-        <a href="https://danieljgunning.github.io/happyfrog/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="images/happyfrog.jpg?v=2" alt="" width="1200" height="750"></div>
-          <div class="caption"><h2>The Happy Frog<span class="arrow" aria-hidden="true">↗</span></h2><span class="num">03</span></div>
-        </a>
-      </li>
-      <li>
-        <a href="https://danieljgunning.github.io/fresco/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="images/fresco.jpg?v=2" alt="" width="1200" height="750"></div>
-          <div class="caption"><h2>Fresco Marketplace<span class="arrow" aria-hidden="true">↗</span></h2><span class="num">04</span></div>
-        </a>
-      </li>
-    </ol>
+
+    <section class="project blvi">
+      <a href="https://blvi.net" target="_blank" rel="noopener">
+        <div class="info">
+          <span class="num">01</span>
+          <h2>blvi</h2>
+        </div>
+        <div class="thumb"><img src="images/blvi.jpg?v=2" alt="" width="1200" height="750"></div>
+      </a>
+    </section>
+
+    <section class="project ube">
+      <a href="https://danieljgunning.github.io/ubeplus/" target="_blank" rel="noopener">
+        <div class="info">
+          <span class="num">02</span>
+          <h2>ube+</h2>
+        </div>
+        <div class="thumb"><img src="images/ubeplus.jpg?v=2" alt="" width="1200" height="750" loading="lazy"></div>
+      </a>
+    </section>
+
+    <section class="project frog">
+      <a href="https://danieljgunning.github.io/happyfrog/" target="_blank" rel="noopener">
+        <div class="info">
+          <span class="num">03</span>
+          <h2>The Happy Frog</h2>
+        </div>
+        <div class="thumb"><img src="images/happyfrog.jpg?v=2" alt="" width="1200" height="750" loading="lazy"></div>
+      </a>
+    </section>
+
+    <section class="project fresco">
+      <a href="https://danieljgunning.github.io/fresco/" target="_blank" rel="noopener">
+        <div class="info">
+          <span class="num">04</span>
+          <h2>Fresco Marketplace</h2>
+        </div>
+        <div class="thumb"><img src="images/fresco.jpg?v=2" alt="" width="1200" height="750" loading="lazy"></div>
+      </a>
+    </section>
   </main>
 
   <footer>
