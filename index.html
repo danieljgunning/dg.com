@@ -29,7 +29,6 @@
     /* each site settles in the middle of the screen when you stop scrolling */
     html { background: #0c0e0c; scroll-snap-type: y mandatory; }
     .project { scroll-snap-align: center; scroll-snap-stop: always; }
-    footer { scroll-snap-align: end; }
 
     body {
       margin: 0;
@@ -65,11 +64,12 @@
       padding: clamp(4rem, 9vw, 7rem) var(--pad);
     }
 
-    .blvi    { --bg: #0c0e0c; --ink: #f0ece4; --soft: rgba(240,236,228,0.55); --shadow: rgba(0,0,0,0.9); }
-    .ube     { --bg: #e9dffa; --ink: #4e3590; --soft: rgba(78,53,144,0.6);  --shadow: rgba(78,53,144,0.35); }
-    .frog    { --bg: #17301f; --ink: #f4f1e1; --soft: #a6d84b;              --shadow: rgba(0,0,0,0.55); }
-    .fresco  { --bg: #e9582a; --ink: #fbf5ec; --soft: rgba(251,245,236,0.75); --shadow: rgba(110,30,5,0.45); }
-    .wholefoods { --bg: #c9a57a; --ink: #3a2a1f; --soft: rgba(58,42,31,0.6); --shadow: rgba(58,42,31,0.45); }
+    .blvi    { --bg: #0c0e0c; --ink: #f0ece4; --soft: rgba(240,236,228,0.55); --shadow: rgba(0,0,0,0.9); --mesh: #0c0e0c #0c0e0c #0c0e0c; }
+    .ube     { --bg: #e9dffa; --ink: #4e3590; --soft: rgba(78,53,144,0.6);  --shadow: rgba(78,53,144,0.35); --mesh: #b18af2 #f6bfe0 #9fb4ff; }
+    .frog    { --bg: #17301f; --ink: #f4f1e1; --soft: #a6d84b;              --shadow: rgba(0,0,0,0.55); --mesh: #3a7a3a #14504a #6a9a22; }
+    .fresco  { --bg: #e9582a; --ink: #fbf5ec; --soft: rgba(251,245,236,0.75); --shadow: rgba(110,30,5,0.45); --mesh: #ff9a3c #c22a1c #f7b85a; }
+    .wholefoods { --bg: #c9a57a; --ink: #3a2a1f; --soft: rgba(58,42,31,0.6); --shadow: rgba(58,42,31,0.45); --mesh: #ecc98e #a8714a #e3a768; }
+    .patea   { --bg: #f8e2b1; --ink: #5a2a33; --soft: rgba(90,42,51,0.6);  --shadow: rgba(110,60,20,0.45); --mesh: #f7c766 #f6b9c4 #c4e6c6; }
 
     .project a {
       width: 100%;
@@ -109,9 +109,19 @@
     h2 {
       margin: 0;
       font-weight: 700;
-      font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+      font-size: clamp(1.9rem, 4.4vw, 3.6rem);
       line-height: 1;
       letter-spacing: -0.035em;
+    }
+    h2 .wordmark { display: block; height: 1.05em; width: auto; }
+
+    .desc {
+      margin: 0;
+      max-width: 22rem;
+      font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+      line-height: 1.45;
+      color: var(--soft);
+      text-wrap: balance;
     }
 
     .thumb {
@@ -142,8 +152,21 @@
        of the screen, and that site's content animates in as it does. */
     .js .project { background: transparent; }
 
+    /* moving colour gradient behind every section (drawn by the script) */
+    .mesh, .stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .stars { z-index: 0; opacity: 0; }
+    main { position: relative; z-index: 1; }
+
     .js .project .num,
     .js .project h2,
+    .js .project .desc,
     .js .project .thumb {
       opacity: 0;
       transition:
@@ -155,10 +178,12 @@
     }
     .js .project .num { translate: 0 12px; }
     .js .project h2 { translate: 0 20px; }
+    .js .project .desc { translate: 0 14px; }
     .js .project .thumb { translate: 0 28px; scale: 0.97; }
 
     .js .project.is-active .num,
     .js .project.is-active h2,
+    .js .project.is-active .desc,
     .js .project.is-active .thumb {
       opacity: 1;
       translate: 0 0;
@@ -173,36 +198,21 @@
     .js .project.is-active .thumb { transition-delay: 0.05s, 0.05s, 0.05s, 0s, 0s; }
     .js .project.is-active .num   { transition-delay: 0.12s, 0.12s, 0s, 0s, 0s; }
     .js .project.is-active h2     { transition-delay: 0.18s, 0.18s, 0s, 0s, 0s; }
-
-    /* ── footer ── */
-    footer {
-      color: #f0ece4;
-      background: #0c0e0c;
-      padding: clamp(3rem, 7vw, 5rem) var(--pad) clamp(2.5rem, 5vw, 3.5rem);
-    }
-    .js footer { background: transparent; }
-    .foot {
-      max-width: var(--max);
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-    }
-    .foot-name { margin: 0; font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.6rem); letter-spacing: -0.02em; }
-    .foot-year { margin: 0; font-size: 0.85rem; color: rgba(240,236,228,0.55); }
+    .js .project.is-active .desc  { transition-delay: 0.26s, 0.26s, 0s, 0s, 0s; }
 
     @media (prefers-reduced-motion: reduce) {
       .thumb, .thumb img { transition: none; }
       .project a:hover .thumb, .project a:hover .thumb img { transform: none; }
-      .js .project .num, .js .project h2, .js .project .thumb,
-      .js .project.is-active .num, .js .project.is-active h2, .js .project.is-active .thumb {
+      .js .project .num, .js .project h2, .js .project .desc, .js .project .thumb,
+      .js .project.is-active .num, .js .project.is-active h2, .js .project.is-active .desc, .js .project.is-active .thumb {
         translate: none; scale: none; transition: opacity 0.4s ease; transition-delay: 0s;
       }
     }
   </style>
 </head>
 <body>
+  <canvas class="mesh" aria-hidden="true"></canvas>
+  <canvas class="stars" aria-hidden="true"></canvas>
   <main>
     <h1 class="visually-hidden">Websites by Daniel Gunning</h1>
 
@@ -221,6 +231,7 @@
         <div class="info">
           <span class="num">02</span>
           <h2>ube+</h2>
+          <p class="desc">Filipino café and brunch in Coffs Harbour</p>
         </div>
         <div class="thumb"><img src="images/ubeplus.jpg?v=2" alt="" width="1200" height="750" loading="lazy"></div>
       </a>
@@ -231,6 +242,7 @@
         <div class="info">
           <span class="num">03</span>
           <h2>The Happy Frog</h2>
+          <p class="desc">Vegetarian café and grocer in Coffs Harbour</p>
         </div>
         <div class="thumb"><img src="images/happyfrog.jpg?v=2" alt="" width="1200" height="750" loading="lazy"></div>
       </a>
@@ -241,6 +253,7 @@
         <div class="info">
           <span class="num">04</span>
           <h2>Fresco Marketplace</h2>
+          <p class="desc">Grocer and Italian-style deli in Coffs Harbour</p>
         </div>
         <div class="thumb"><img src="images/fresco.jpg?v=2" alt="" width="1200" height="750" loading="lazy"></div>
       </a>
@@ -250,18 +263,23 @@
         <div class="info">
           <span class="num">05</span>
           <h2>Affordable Wholefoods</h2>
+          <p class="desc">Bulk wholefoods store in Coffs Harbour</p>
         </div>
-        <div class="thumb"><img src="images/wholefoods.jpg?v=1" alt="" width="1200" height="750" loading="lazy"></div>
+        <div class="thumb"><img src="images/wholefoods.jpg?v=5" alt="" width="1200" height="750" loading="lazy"></div>
+      </a>
+    </section>
+    <section class="project patea">
+      <a href="https://danieljgunning.github.io/patea/" target="_blank" rel="noopener">
+        <div class="info">
+          <span class="num">06</span>
+          <h2><img class="wordmark" src="images/patea-wordmark.svg?v=1" alt="PATEA 茶派" width="266" height="50"></h2>
+          <p class="desc">Bubble tea shop in Coffs Harbour</p>
+        </div>
+        <div class="thumb"><img src="images/patea.jpg?v=2" alt="" width="1200" height="750" loading="lazy"></div>
       </a>
     </section>
   </main>
 
-  <footer>
-    <div class="foot">
-      <p class="foot-name">Daniel Gunning</p>
-      <p class="foot-year">© 2026</p>
-    </div>
-  </footer>
   <script>
     // The page background follows the scroll: between two sites it blends
     // smoothly from one colour to the next (mixed in OKLab so the midpoints
@@ -295,6 +313,98 @@
           toSrgb(-0.0041960863 * l - 0.7034186807 * m + 1.7076147010 * s) + ')';
       }
       var colours = sections.map(function (s) { return oklab(getComputedStyle(s).getPropertyValue('--bg').trim()); });
+      var meshes = sections.map(function (s) {
+        return getComputedStyle(s).getPropertyValue('--mesh').trim().split(/\s+/).map(oklab);
+      });
+      function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+
+      // The moving gradient: a few large soft colour fields in the current
+      // site's palette, drawn on a tiny canvas that the browser stretches to
+      // fill the screen (which keeps it smooth and cheap). They drift slowly
+      // on their own and slide as you scroll.
+      var canvas = document.querySelector('.mesh');
+      var ctx = canvas && canvas.getContext('2d');
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var W = 0, H = 0;
+      function sizeMesh() {
+        // about a third of the screen's pixels: sharp enough that the colour
+        // fields look smooth, light enough to redraw every frame
+        var s = Math.min(1, 720 / Math.max(window.innerWidth, window.innerHeight));
+        W = Math.max(48, Math.round(window.innerWidth * s));
+        H = Math.max(48, Math.round(window.innerHeight * s));
+        if (ctx) { canvas.width = W; canvas.height = H; }
+      }
+      sizeMesh();
+
+      // blvi's twinkling stars, on their own full-resolution canvas that
+      // fades out as you scroll away from blvi
+      var starCanvas = document.querySelector('.stars');
+      var sctx = starCanvas && starCanvas.getContext('2d');
+      var stars = [], SW = 0, SH = 0, dpr = 1, starWeight = 1;
+      function sizeStars() {
+        if (!sctx) return;
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        SW = window.innerWidth; SH = window.innerHeight;
+        starCanvas.width = Math.round(SW * dpr); starCanvas.height = Math.round(SH * dpr);
+        var count = Math.round(SW * SH / 5200);
+        stars = [];
+        var seed = 7;
+        function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+        for (var n = 0; n < count; n++) {
+          var big = rnd() < 0.08;
+          stars.push({ x: rnd() * SW, y: rnd() * SH, r: big ? 1.1 + rnd() * 0.7 : 0.35 + rnd() * 0.6,
+                       b: big ? 0.9 : 0.35 + rnd() * 0.45, s: 0.4 + rnd() * 1.4, p: rnd() * 6.28 });
+        }
+      }
+      sizeStars();
+      function drawStars(sec) {
+        if (!sctx) return;
+        starCanvas.style.opacity = starWeight;
+        if (starWeight <= 0.001) return;
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sctx.clearRect(0, 0, SW, SH);
+        sctx.fillStyle = '#f0ece4';
+        for (var n = 0; n < stars.length; n++) {
+          var st = stars[n];
+          var tw = still ? 0.8 : 0.55 + 0.45 * Math.sin(sec * st.s + st.p);
+          sctx.globalAlpha = st.b * tw;
+          sctx.beginPath();
+          sctx.arc(st.x, st.y, st.r, 0, 6.2832);
+          sctx.fill();
+        }
+        sctx.globalAlpha = 1;
+      }
+      window.addEventListener('resize', function () { sizeMesh(); sizeStars(); if (still) draw(0); });
+      var blobs = [ // colour, home x/y, drift radius, speed, phase, size, scroll pull
+        { c: 0, x: 0.15, y: 0.20, r: 0.18, s: 0.07, p: 0.0, z: 0.60, k: -0.35 },
+        { c: 1, x: 0.88, y: 0.28, r: 0.20, s: 0.05, p: 2.1, z: 0.55, k: 0.45 },
+        { c: 2, x: 0.62, y: 0.88, r: 0.22, s: 0.06, p: 4.2, z: 0.62, k: -0.55 },
+        { c: 1, x: 0.08, y: 0.92, r: 0.16, s: 0.04, p: 1.3, z: 0.45, k: 0.30 }
+      ];
+      var meshBase = colours[0], meshPal = meshes[0], scrollP = 0;
+      function rgba(L, a) { return rgb(L).replace('rgb(', 'rgba(').replace(')', ',' + a + ')'); }
+      function draw(time) {
+        if (!ctx) return;
+        var sec = still ? 0 : time / 1000;
+        drawStars(sec);
+        var aspect = window.innerWidth / window.innerHeight;
+        ctx.fillStyle = rgb(meshBase);
+        ctx.fillRect(0, 0, W, H);
+        for (var n = 0; n < blobs.length; n++) {
+          var b = blobs[n], ang = sec * b.s * Math.PI * 2 + b.p;
+          var x = (b.x + Math.cos(ang) * b.r + Math.sin(scrollP * 2.4 + b.p) * b.k * 0.35) * W;
+          var y = (b.y + Math.sin(ang * 0.8) * b.r * 0.8 + Math.cos(scrollP * 2.0 + b.p) * b.k * 0.3) * H;
+          var rad = b.z * Math.max(W, H) * (aspect < 1 ? 1.3 : 1);
+          var g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+          var col = meshPal[b.c % meshPal.length];
+          g.addColorStop(0, rgba(col, 0.95));
+          g.addColorStop(0.45, rgba(col, 0.5));
+          g.addColorStop(1, rgba(col, 0));
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+        }
+      }
+      function loop(time) { draw(time); if (!still) requestAnimationFrame(loop); }
       var active = null, lastBg = '', ticking = false;
 
       function update() {
@@ -310,7 +420,13 @@
           t = t * t * (3 - 2 * t); // ease in and out
         }
         var a = colours[i], b = colours[Math.min(i + 1, colours.length - 1)];
-        var bg = rgb([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
+        var bg = rgb(mix(a, b, t));
+        var pa = meshes[i], pb = meshes[Math.min(i + 1, meshes.length - 1)];
+        meshBase = mix(a, b, t);
+        meshPal = pa.map(function (c, k) { return mix(c, pb[k] || c, t); });
+        scrollP = (i + t);
+        starWeight = i === 0 ? 1 - t : 0;
+        if (still) draw(0);
         if (bg !== lastBg) {
           document.body.style.backgroundColor = bg;
           if (theme) theme.setAttribute('content', bg);
@@ -327,6 +443,7 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
       update();
+      if (ctx) requestAnimationFrame(loop);
     })();
   </script>
 </body>
